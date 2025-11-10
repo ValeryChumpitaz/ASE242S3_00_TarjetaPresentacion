@@ -1,0 +1,36 @@
+<div class="container">
+  <div class="tarjeta">
+    <img src="https://i.pinimg.com/736x/df/cc/d4/dfccd4148db26587f17207a50d6cec71.jpg" alt="Foto de perfil" class="perfil">
+
+    <h2>{{ enIngles ? 'Valery Perez' : 'Valery Pérez' }}</h2>
+    <p class="carrera">{{ enIngles ? 'Systems Analysis Student' : 'Estudiante de Análisis de Sistemas' }}</p>
+
+    <p class="frase-motivadora">
+      {{ enIngles ? '"Every line of code is a step to your future"' : '"Cada línea de código es un paso hacia tu futuro"' }}
+    </p>
+
+    <div class="botones">
+      <button (click)="mostrarInfo = !mostrarInfo">
+        {{ mostrarInfo ? (enIngles ? 'Hide Details' : 'Ocultar Información') : (enIngles ? 'Show Details' : 'Mostrar Información') }}
+      </button>
+
+      <button (click)="toggleTema()">
+        {{ modoOscuro ? (enIngles ? 'Light Mode' : 'Modo Claro') : (enIngles ? 'Dark Mode' : 'Modo Oscuro') }}
+      </button>
+
+      <button (click)="cambiarIdioma()">
+        {{ enIngles ? 'Español' : 'English' }}
+      </button>
+    </div>
+
+    <div *ngIf="mostrarInfo" class="info-adicional">
+      <p>{{ enIngles ? 'Hobbies: Reading, Coding, Drawing' : 'Hobbies: Leer, Programar, Dibujar' }}</p>
+      <p>{{ enIngles ? 'Favorite quote: "Learning is growing"' : 'Frase favorita: "Aprender es crecer"' }}</p>
+    </div>
+
+    <h3>{{ enIngles ? 'Skills' : 'Habilidades' }}</h3>
+    <ul>
+      <li *ngFor="let habilidad of habilidades" class="habilidad">{{ habilidad }}</li>
+    </ul>
+  </div>
+</div>
